@@ -1,0 +1,39 @@
+/* Tailwind without preflight: the prototype's design system (base.css) owns the reset. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-ps-blue: #2150f0;
+  --color-surface: #121216;
+  --color-muted: #9a9aa6;
+}
+
+/* Additions for the live app (not in the static prototype). */
+.style-swatch-premium {
+  background: linear-gradient(135deg, #2150f0 0%, #0523e2 55%, #fbf8fc 56%, #c9d6fa 100%);
+}
+
+.dropzone.is-dragover {
+  border-color: var(--primary-3);
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.studio-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.chat-attach {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 12px;
+}

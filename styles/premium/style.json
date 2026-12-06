@@ -1,0 +1,13 @@
+{
+  "slug": "premium",
+  "name": "Premium",
+  "tagline": "Minimal, bleu électrique, sous-titres éditoriaux",
+  "description": "Sous-titres empilés synchronisés au mot, un mot héros par phrase, cartes bleues, diagrammes fins et B-roll cinématographique coupé sur le nom prononcé.",
+  "costCredits": 30,
+  "revisionCost": 10,
+  "aspects": "9:16",
+  "renderer": "premium",
+  "swatch": "linear-gradient(135deg,#2150F0 0%,#0523E2 55%,#FBF8FC 56%,#C9D6FA 100%)",
+  "sortOrder": 0,
+  "active": true
+}

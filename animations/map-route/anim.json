@@ -1,0 +1,10 @@
+{
+  "name": "map-route",
+  "label": "Trajet sur carte 3D",
+  "use": "The speaker describes going somewhere: a commute, a trip, 'from A to B', a distance or travel time.",
+  "engine": "three",
+  "duration": 4.0,
+  "tone": "light",
+  "defaults": { "destination": null, "minutes": null, "distance": null, "unit": "km", "places": ["North Quay", "Botanic Gardens", "Market Hall", "Elm Park", "The Canal"], "accent": "#2f7cf6", "seed": 7 },
+  "required": ["destination", "minutes", "distance"]
+}

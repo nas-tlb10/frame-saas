@@ -1,0 +1,11 @@
+{
+  "name": "graph",
+  "label": "Courbe animée",
+  "use": "The speaker gives growth numbers over time (followers, revenue, views...). Only with real spoken values: at least 2 points.",
+  "engine": "gsap",
+  "duration": 4.0,
+  "tone": "light",
+  "invertKey": "dark",
+  "defaults": { "label": "", "values": null, "labels": [], "final": null, "prefix": "", "suffix": "", "decimals": 0, "dark": false },
+  "required": ["values"]
+}

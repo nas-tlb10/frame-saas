@@ -1,0 +1,14 @@
+{
+  "slug": "minimal",
+  "name": "Minimal",
+  "tagline": "Noir et blanc, line-art, une ligne calme à l'écran",
+  "description": "Fond noir pur, traits blancs d'un pixel, un seul point blanc qui bouge. Sous-titres en minuscules, un mot à la fois, beaucoup de silence visuel. Pour les sujets de progrès, d'habitudes et de réflexion.",
+  "costCredits": 20,
+  "revisionCost": 8,
+  "aspects": "9:16",
+  "renderer": "premium",
+  "theme": "mono",
+  "swatch": "linear-gradient(135deg,#000 0%,#000 58%,#fff 59%,#fff 61%,#000 62%,#000 100%)",
+  "sortOrder": 1,
+  "active": true
+}

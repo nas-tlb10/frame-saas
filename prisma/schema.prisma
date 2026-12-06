@@ -1,0 +1,169 @@
+// Local first: SQLite. To host, switch provider to "postgresql" and DATABASE_URL.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  credits      Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  projects     Project[]
+  transactions CreditTransaction[]
+}
+
+/// A credit movement. The balance on User is the sum of these rows.
+model CreditTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Int // positive = credit, negative = debit
+  kind      String // signup | purchase | generation | revision | refund | admin
+  label     String
+  /// Idempotency key (Stripe session id, job id…)
+  reference String?  @unique
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+/// An editing style. The skill markdown is the director's rulebook.
+model Style {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  tagline       String
+  description   String
+  /// Credits for a first generation
+  costCredits   Int
+  /// Credits for each revision ("change this…")
+  revisionCost  Int
+  /// Allowed output aspects, comma separated (e.g. "9:16")
+  aspects       String   @default("9:16")
+  /// Remotion composition that renders this style's plans
+  renderer      String
+  /// Palette of the renderer: "premium" (blue / off-white) or "mono" (black / white)
+  theme         String   @default("premium")
+  /// CSS swatch used in the picker
+  swatch        String   @default("")
+  skillMarkdown String
+  /// Extra reference markdown appended to the director context
+  references    String   @default("")
+  active        Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+
+  projects Project[]
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  styleId   String?
+  style     Style?   @relation(fields: [styleId], references: [id])
+  aspect    String   @default("9:16")
+  brief     String   @default("")
+  /// draft | queued | processing | ready | failed
+  status    String   @default("draft")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  clips    Clip[]
+  assets   Asset[]
+  versions Version[]
+  jobs     Job[]
+
+  @@index([userId, updatedAt])
+}
+
+model Clip {
+  id         String   @id @default(cuid())
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  position   Int
+  filename   String
+  /// Path relative to storage/
+  path       String
+  sizeBytes  Int
+  duration   Float    @default(0)
+  width      Int      @default(0)
+  height     Int      @default(0)
+  fps        Float    @default(30)
+  hasAudio   Boolean  @default(true)
+  /// JSON: word-level transcript [{text,start,end}]
+  transcript String?
+  language   String?
+  createdAt  DateTime @default(now())
+}
+
+/// Files the customer adds later (logo, image) referenced by revisions.
+model Asset {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  filename  String
+  path      String
+  mime      String
+  createdAt DateTime @default(now())
+}
+
+/// One rendered cut. Each revision creates a new Version.
+model Version {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  number      Int
+  /// The instruction that produced this version ("" for the first one)
+  instruction String   @default("")
+  /// The director's summary shown in the chat
+  summary     String   @default("")
+  /// JSON render plan (direction package)
+  plan        String?
+  videoPath   String?
+  posterPath  String?
+  duration    Float    @default(0)
+  /// queued | processing | ready | failed
+  status      String   @default("queued")
+  creditsUsed Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  jobs Job[]
+
+  @@unique([projectId, number])
+}
+
+model Job {
+  id         String    @id @default(cuid())
+  projectId  String
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  versionId  String
+  version    Version   @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  /// generate | revise
+  kind       String
+  /// queued | running | done | failed | canceled
+  status     String    @default("queued")
+  /// 0..100
+  progress   Int       @default(0)
+  /// analyze | transcribe | direct | broll | render | finalize
+  stage      String    @default("queued")
+  message    String    @default("")
+  error      String?
+  credits    Int       @default(0)
+  startedAt  DateTime?
+  finishedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([status, createdAt])
+}

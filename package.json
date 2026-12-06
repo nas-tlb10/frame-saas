@@ -1,0 +1,62 @@
+{
+  "name": "frame-saas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n web,worker -c blue,magenta \"next dev\" \"npm:worker\"",
+    "web": "next dev",
+    "worker": "tsx worker/index.ts",
+    "build": "next build",
+    "start": "next start",
+    "setup": "prisma db push && npm run styles:sync",
+    "styles:sync": "tsx scripts/sync-styles.ts",
+    "credits:grant": "tsx scripts/grant-credits.ts",
+    "gemini:models": "tsx scripts/list-gemini-models.ts",
+    "remotion:studio": "remotion studio remotion/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "2.32.0",
+    "@prisma/client": "6.19.3",
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/google-fonts": "4.0.540",
+    "@remotion/install-whisper-cpp": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.1.0",
+    "next": "16.4.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.540",
+    "server-only": "^0.0.1",
+    "stripe": "23.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/inter-tight": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@tailwindcss/postcss": "4.3.4",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "concurrently": "^9.2.1",
+    "dotenv": "^17.2.3",
+    "gsap": "^3.15.1",
+    "prisma": "6.19.3",
+    "tailwindcss": "4.3.4",
+    "three": "^0.187.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.28.1": true,
+    "protobufjs@7.6.6": true
+  }
+}

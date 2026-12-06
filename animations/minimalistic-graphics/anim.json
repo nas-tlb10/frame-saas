@@ -1,0 +1,11 @@
+{
+  "name": "minimalistic-graphics",
+  "label": "Marches en line-art",
+  "use": "The speaker talks about steady progress: habits, small steps, compounding, patience, 'one day at a time'.",
+  "engine": "gsap",
+  "duration": "steps",
+  "tone": "dark",
+  "invertKey": "light",
+  "defaults": { "lines": ["every step feels small.", "until you look back."], "steps": 5, "light": false },
+  "required": []
+}
